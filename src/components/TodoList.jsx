@@ -1,7 +1,8 @@
 import TodoItem from "./TodoItem"
+import { memo } from "react"
 
 const TodoList = (props) => {
-    const { tasks = [], onDeleteTaskButtonClick, onTaskCompleteChange, filteredTask } = props
+    const { tasks = [], onDeleteTaskButtonClick, onTaskCompleteChange, filteredTask, firstInCompleteTaskRef, firstInCompleteTaskId } = props
 
     const hasTasks = tasks.length > 0
     const isEmptyFilteredTasks = filteredTask?.length === 0
@@ -20,6 +21,7 @@ const TodoList = (props) => {
                 <TodoItem
                     className='todo__item'
                     key={task.id}
+                    ref={task.id === firstInCompleteTaskId ? firstInCompleteTaskRef : null}
                     onDeleteTaskButtonClick={onDeleteTaskButtonClick}
                     onTaskCompleteChange={onTaskCompleteChange}
                     {...task}
@@ -29,4 +31,4 @@ const TodoList = (props) => {
     )
 }
 
-export default TodoList
+export default memo(TodoList)

@@ -2,7 +2,11 @@ import Field from "./Field"
 import Button from "./Button"
 
 const AddTaskForm = (props) => {
-    const { addTask, setNewTaskTitle, newTaskTitle } = props
+    const { addTask,
+        setNewTaskTitle,
+        newTaskTitle,
+        newTaskInputRef
+    } = props
 
     const onSubmit = (event) => {
         event.preventDefault()
@@ -11,7 +15,11 @@ const AddTaskForm = (props) => {
 
     return (
         <form className="todo__form" onSubmit={onSubmit}>
-            <Field className='todo__field' label='Добавить новую задачу' id='new-task' value={newTaskTitle} onInput={(event) => setNewTaskTitle(event.target.value)} />
+            <Field className='todo__field' label='Добавить новую задачу' id='new-task'
+                value={newTaskTitle}
+                onInput={(event) => setNewTaskTitle(event.target.value)}
+                ref={newTaskInputRef}
+            />
             <Button type='submit'>Add</Button>
         </form>
     )
